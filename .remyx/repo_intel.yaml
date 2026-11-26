@@ -136,7 +136,12 @@ observed_landing_zones:
     call_site_specifics: ''
     branch: user-embeddings-are-superpositions-of-interpretable-behavior
     timestamp: '2026-11-20T15:36:23Z'
-  last_observed: '2026-11-20T15:36:23Z'
+  - arxiv: 2611.34637v1
+    mode: ''
+    call_site_specifics: ''
+    branch: carrying-feature-ablations-across-sparse-autoencoder-seeds
+    timestamp: '2026-11-26T17:00:26Z'
+  last_observed: '2026-11-26T17:00:26Z'
 - path: sae_lens/training/
   shape_tags:
   - unclassified
@@ -256,4 +261,4 @@ observed_landing_zones:
   last_observed: '2026-10-21T11:43:54Z'
 rejected_shapes: []
 coordination_signals: []
-last_updated: '2026-11-21T14:37:05Z'
+last_updated: '2026-11-26T17:00:26Z'
