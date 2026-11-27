@@ -197,7 +197,14 @@ observed_landing_zones:
       library users; make_feature_injection_hook additionally target'
     branch: how-a-bilingual-lm-becomes-bilingual-tracing-internal-repres
     timestamp: '2026-10-31T12:24:29Z'
-  last_observed: '2026-10-31T12:24:29Z'
+  - arxiv: 2611.34637v1
+    mode: Mode 2 (adapted port)
+    call_site_specifics: "(none internally \u2014 library public API: pyproject.toml\
+      \ declares packages = [{include = \"sae_lens\"}], and the new symbols are exported\
+      \ from sae_lens/analysis/__init__.py __all__, so external package use"
+    branch: carrying-feature-ablations-across-sparse-autoencoder-seeds-v2
+    timestamp: '2026-11-27T16:39:30Z'
+  last_observed: '2026-11-27T16:39:30Z'
 - path: sae_lens/saes/
   shape_tags:
   - library-shape-public-api
@@ -261,4 +268,4 @@ observed_landing_zones:
   last_observed: '2026-10-21T11:43:54Z'
 rejected_shapes: []
 coordination_signals: []
-last_updated: '2026-11-26T17:00:26Z'
+last_updated: '2026-11-27T16:39:30Z'
