@@ -1,6 +1,18 @@
+from sae_lens.analysis.ablation_carry import (
+    AblationCarryResult,
+    FeatureMatches,
+    match_sae_features,
+    measure_ablation_carry,
+)
 from sae_lens.analysis.hooked_sae_transformer import HookedSAETransformer
 
-__all__ = ["HookedSAETransformer"]
+__all__ = [
+    "AblationCarryResult",
+    "FeatureMatches",
+    "HookedSAETransformer",
+    "match_sae_features",
+    "measure_ablation_carry",
+]
 
 try:
     from sae_lens.analysis.compat import has_transformer_bridge
