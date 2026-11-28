@@ -266,6 +266,16 @@ observed_landing_zones:
     branch: bitsparse-compact-activation-storage-for-relu-feed-forward-n
     timestamp: '2026-10-21T11:43:54Z'
   last_observed: '2026-10-21T11:43:54Z'
+- path: sae_lens/synthetic/
+  shape_tags:
+  - unclassified
+  confirmed_by:
+  - arxiv: 2611.34637v1
+    mode: ''
+    call_site_specifics: ''
+    branch: carrying-feature-ablations-across-sparse-autoencoder-seeds-v3
+    timestamp: '2026-11-28T15:30:26Z'
+  last_observed: '2026-11-28T15:30:26Z'
 rejected_shapes: []
 coordination_signals: []
-last_updated: '2026-11-27T16:39:30Z'
+last_updated: '2026-11-28T15:30:26Z'
