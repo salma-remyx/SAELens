@@ -204,7 +204,12 @@ observed_landing_zones:
       \ from sae_lens/analysis/__init__.py __all__, so external package use"
     branch: carrying-feature-ablations-across-sparse-autoencoder-seeds-v2
     timestamp: '2026-11-27T16:39:30Z'
-  last_observed: '2026-11-27T16:39:30Z'
+  - arxiv: 2503.18878v2
+    mode: ''
+    call_site_specifics: ''
+    branch: i-have-covered-all-the-bases-here-interpreting-reasoning-fea
+    timestamp: '2026-11-29T15:48:06Z'
+  last_observed: '2026-11-29T15:48:06Z'
 - path: sae_lens/saes/
   shape_tags:
   - library-shape-public-api
@@ -278,4 +283,4 @@ observed_landing_zones:
   last_observed: '2026-11-28T15:30:26Z'
 rejected_shapes: []
 coordination_signals: []
-last_updated: '2026-11-28T15:30:26Z'
+last_updated: '2026-11-29T15:48:06Z'
