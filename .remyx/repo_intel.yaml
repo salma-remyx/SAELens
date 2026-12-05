@@ -209,7 +209,13 @@ observed_landing_zones:
     call_site_specifics: ''
     branch: i-have-covered-all-the-bases-here-interpreting-reasoning-fea
     timestamp: '2026-11-29T15:48:06Z'
-  last_observed: '2026-11-29T15:48:06Z'
+  - arxiv: 2610.23801v1
+    mode: Mode 2 (adapted port)
+    call_site_specifics: "(none internally \u2014 exported as public API from sae_lens/analysis/__init__.py;\
+      \ external library users are the consumers)"
+    branch: beyond-saes-consistent-concept-discovery-with-sparse-coding-v2
+    timestamp: '2026-12-05T15:39:31Z'
+  last_observed: '2026-12-05T15:39:31Z'
 - path: sae_lens/saes/
   shape_tags:
   - library-shape-public-api
@@ -283,4 +289,4 @@ observed_landing_zones:
   last_observed: '2026-11-28T15:30:26Z'
 rejected_shapes: []
 coordination_signals: []
-last_updated: '2026-11-29T15:48:06Z'
+last_updated: '2026-12-05T15:39:31Z'
