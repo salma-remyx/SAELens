@@ -156,7 +156,12 @@ observed_landing_zones:
     call_site_specifics: ''
     branch: group-sae-efficient-training-of-sparse-autoencoders-for-larg
     timestamp: '2026-10-03T11:31:35Z'
-  last_observed: '2026-10-03T11:31:35Z'
+  - arxiv: 2610.23801v1
+    mode: ''
+    call_site_specifics: ''
+    branch: beyond-saes-consistent-concept-discovery-with-sparse-coding-v3
+    timestamp: '2026-12-06T15:55:51Z'
+  last_observed: '2026-12-06T15:55:51Z'
 - path: sae_lens/analysis/
   shape_tags:
   - library-shape-public-api
@@ -289,4 +294,4 @@ observed_landing_zones:
   last_observed: '2026-11-28T15:30:26Z'
 rejected_shapes: []
 coordination_signals: []
-last_updated: '2026-12-05T15:39:31Z'
+last_updated: '2026-12-06T15:55:51Z'
