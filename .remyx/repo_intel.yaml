@@ -220,7 +220,14 @@ observed_landing_zones:
       \ external library users are the consumers)"
     branch: beyond-saes-consistent-concept-discovery-with-sparse-coding-v2
     timestamp: '2026-12-05T15:39:31Z'
-  last_observed: '2026-12-05T15:39:31Z'
+  - arxiv: 2406.04093v1
+    mode: Mode 2 (adapted port)
+    call_site_specifics: "sae_lens/evals.py:run_evals \u2014 new compute_ablation_sparsity\
+      \ branch at sae_lens/evals.py:262, which the pre-existing training-runner eval\
+      \ loops (sae_lens/llm_sae_training_runner.py:82, sae_lens/multi_s"
+    branch: scaling-and-evaluating-sparse-autoencoders
+    timestamp: '2026-12-07T18:49:54Z'
+  last_observed: '2026-12-07T18:49:54Z'
 - path: sae_lens/saes/
   shape_tags:
   - library-shape-public-api
@@ -294,4 +301,4 @@ observed_landing_zones:
   last_observed: '2026-11-28T15:30:26Z'
 rejected_shapes: []
 coordination_signals: []
-last_updated: '2026-12-06T15:55:51Z'
+last_updated: '2026-12-07T18:49:54Z'
