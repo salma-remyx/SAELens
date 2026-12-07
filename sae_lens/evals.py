@@ -20,6 +20,9 @@ from tqdm.auto import tqdm
 from transformer_lens import HookedTransformer
 from transformer_lens.HookedTransformer import HookedRootModule
 
+from sae_lens.analysis.ablation_effect_sparsity import (
+    get_ablation_effect_sparsity_metrics,
+)
 from sae_lens.loading.pretrained_saes_directory import get_pretrained_saes_directory
 from sae_lens.saes.sae import SAE, SAEConfig
 from sae_lens.training.activation_scaler import ActivationScaler
@@ -77,6 +80,11 @@ class EvalConfig:
 
     # compute featurewise_weight_based_metrics
     compute_featurewise_weight_based_metrics: bool = False
+
+    # Ablation effect sparsity metrics
+    n_eval_ablation_sparsity_batches: int = 1
+    compute_ablation_sparsity: bool = False
+    max_ablation_sites_per_batch: int = 32
 
     library_version: str = field(default_factory=get_library_version)
     git_hash: str = field(default_factory=get_git_hash)
@@ -250,6 +258,26 @@ def run_evals(
             )
     else:
         feature_metrics = {}
+
+    if eval_config.compute_ablation_sparsity:
+        if eval_config.n_eval_ablation_sparsity_batches <= 0:
+            raise ValueError(
+                "eval_config.n_eval_ablation_sparsity_batches must be > 0 when "
+                "compute_ablation_sparsity is True."
+            )
+        ablation_sparsity_metrics = get_ablation_effect_sparsity_metrics(
+            sae,
+            model,
+            activation_store,
+            activation_scaler,
+            n_batches=eval_config.n_eval_ablation_sparsity_batches,
+            eval_batch_size_prompts=actual_batch_size,
+            max_ablation_sites_per_batch=eval_config.max_ablation_sites_per_batch,
+            ignore_tokens=ignore_tokens,
+            model_kwargs=model_kwargs,
+        )
+        all_metrics["sparsity"].update(ablation_sparsity_metrics)
+        activation_store.reset_input_dataset()
 
     if eval_config.compute_featurewise_weight_based_metrics:
         feature_metrics |= get_featurewise_weight_based_metrics(sae)
