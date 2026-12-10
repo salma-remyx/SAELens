@@ -276,7 +276,12 @@ observed_landing_zones:
       the class itself is instantiated by the pre-existing MultiSAET'
     branch: explanations-that-transfer-interpreting-medical-retrieval-wi-v2
     timestamp: '2026-11-21T14:37:05Z'
-  last_observed: '2026-11-21T14:37:05Z'
+  - arxiv: 2411.01220v2
+    mode: ''
+    call_site_specifics: ''
+    branch: enhancing-neural-network-interpretability-with-feature-align-v2
+    timestamp: '2026-12-10T22:34:07Z'
+  last_observed: '2026-12-10T22:34:07Z'
 - path: sae_lens/
   shape_tags:
   - library-shape-public-api
@@ -301,4 +306,4 @@ observed_landing_zones:
   last_observed: '2026-11-28T15:30:26Z'
 rejected_shapes: []
 coordination_signals: []
-last_updated: '2026-12-07T18:49:54Z'
+last_updated: '2026-12-10T22:34:07Z'
