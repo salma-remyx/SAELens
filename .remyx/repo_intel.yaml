@@ -281,7 +281,12 @@ observed_landing_zones:
     call_site_specifics: ''
     branch: enhancing-neural-network-interpretability-with-feature-align-v2
     timestamp: '2026-12-10T22:34:07Z'
-  last_observed: '2026-12-10T22:34:07Z'
+  - arxiv: 2612.07792v1
+    mode: ''
+    call_site_specifics: ''
+    branch: haarsae-a-concept-is-a-neighbourhood-not-an-atom
+    timestamp: '2026-12-11T23:39:33Z'
+  last_observed: '2026-12-11T23:39:33Z'
 - path: sae_lens/
   shape_tags:
   - library-shape-public-api
@@ -306,4 +311,4 @@ observed_landing_zones:
   last_observed: '2026-11-28T15:30:26Z'
 rejected_shapes: []
 coordination_signals: []
-last_updated: '2026-12-10T22:34:07Z'
+last_updated: '2026-12-11T23:39:33Z'
