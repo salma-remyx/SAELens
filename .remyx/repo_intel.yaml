@@ -227,7 +227,14 @@ observed_landing_zones:
       \ loops (sae_lens/llm_sae_training_runner.py:82, sae_lens/multi_s"
     branch: scaling-and-evaluating-sparse-autoencoders
     timestamp: '2026-12-07T18:49:54Z'
-  last_observed: '2026-12-07T18:49:54Z'
+  - arxiv: 2612.17119v1
+    mode: Mode 2 (adapted port)
+    call_site_specifics: 'sae_lens/analysis/__init__.py (package public API: explain_feature,
+      token_change, ActivationExample, ExplanationOutcome) plus the existing sae_lens/analysis/neuronpedia_integration.py
+      module, where ex'
+    branch: cafe-cost-efficient-agentic-explanation-of-sae-features-via-
+    timestamp: '2026-12-12T21:56:24Z'
+  last_observed: '2026-12-12T21:56:24Z'
 - path: sae_lens/saes/
   shape_tags:
   - library-shape-public-api
@@ -311,4 +318,4 @@ observed_landing_zones:
   last_observed: '2026-11-28T15:30:26Z'
 rejected_shapes: []
 coordination_signals: []
-last_updated: '2026-12-11T23:39:33Z'
+last_updated: '2026-12-12T21:56:24Z'
