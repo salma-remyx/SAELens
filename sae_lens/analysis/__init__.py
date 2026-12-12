@@ -1,6 +1,18 @@
+from sae_lens.analysis.feature_explanation import (
+    ActivationExample,
+    ExplanationOutcome,
+    explain_feature,
+    token_change,
+)
 from sae_lens.analysis.hooked_sae_transformer import HookedSAETransformer
 
-__all__ = ["HookedSAETransformer"]
+__all__ = [
+    "ActivationExample",
+    "ExplanationOutcome",
+    "HookedSAETransformer",
+    "explain_feature",
+    "token_change",
+]
 
 try:
     from sae_lens.analysis.compat import has_transformer_bridge

@@ -7,6 +7,13 @@ import requests
 from dotenv import load_dotenv
 
 from sae_lens import SAE, logger
+from sae_lens.analysis.feature_explanation import (
+    ActivationExample,
+    ExplanationGenerator,
+    ExplanationOutcome,
+    ExplanationScorer,
+    explain_feature,
+)
 
 NEURONPEDIA_DOMAIN = "https://neuronpedia.org"
 
@@ -120,6 +127,44 @@ class NeuronpediaFeature:
         if self.activations is None:
             return False
         return any(max(activation.act_values) > 0 for activation in self.activations)
+
+
+def explain_neuronpedia_feature(
+    feature: NeuronpediaFeature,
+    generate_explanation: ExplanationGenerator,
+    score_explanation: ExplanationScorer,
+    max_rounds: int = 6,
+    patience: int = 2,
+    min_score_improvement: float = 0.02,
+    token_change_threshold: float = 0.5,
+) -> ExplanationOutcome:
+    """Explain a feature locally with stagnation-aware early stopping.
+
+    Runs the refinement loop from ``sae_lens.analysis.feature_explanation``
+    on the feature's cached activations and writes the winning explanation
+    into ``autointerp_explanation`` / ``autointerp_explanation_score``, so
+    locally explained features share the contract of API-populated ones.
+    Returns the full outcome (rounds used, stop reason, TokenChange) for
+    callers tracking token spend.
+    """
+    if not feature.activations:
+        raise ValueError("Feature has no activations to explain from.")
+    examples = [
+        ActivationExample(activation.tokens, activation.act_values)
+        for activation in feature.activations
+    ]
+    outcome = explain_feature(
+        examples,
+        generate_explanation,
+        score_explanation,
+        max_rounds=max_rounds,
+        patience=patience,
+        min_score_improvement=min_score_improvement,
+        token_change_threshold=token_change_threshold,
+    )
+    feature.autointerp_explanation = outcome.explanation
+    feature.autointerp_explanation_score = outcome.score
+    return outcome
 
 
 def make_neuronpedia_list_with_features(
