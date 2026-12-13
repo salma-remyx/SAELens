@@ -289,11 +289,13 @@ observed_landing_zones:
     branch: enhancing-neural-network-interpretability-with-feature-align-v2
     timestamp: '2026-12-10T22:34:07Z'
   - arxiv: 2612.07792v1
-    mode: ''
-    call_site_specifics: ''
-    branch: haarsae-a-concept-is-a-neighbourhood-not-an-atom
-    timestamp: '2026-12-11T23:39:33Z'
-  last_observed: '2026-12-11T23:39:33Z'
+    mode: Mode 2 (adapted port)
+    call_site_specifics: TopKTrainingSAE.calculate_aux_loss (sae_lens/saes/topk_sae.py:446),
+      called every training step by the pre-existing TrainingSAE.training_forward_pass,
+      which sae_lens/training/sae_trainer.py:341 invokes
+    branch: haarsae-a-concept-is-a-neighbourhood-not-an-atom-v2
+    timestamp: '2026-12-13T21:22:13Z'
+  last_observed: '2026-12-13T21:22:13Z'
 - path: sae_lens/
   shape_tags:
   - library-shape-public-api
@@ -318,4 +320,4 @@ observed_landing_zones:
   last_observed: '2026-11-28T15:30:26Z'
 rejected_shapes: []
 coordination_signals: []
-last_updated: '2026-12-12T21:56:24Z'
+last_updated: '2026-12-13T21:22:13Z'
