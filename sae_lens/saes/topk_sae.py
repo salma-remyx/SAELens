@@ -17,6 +17,10 @@ from sae_lens.saes.sae import (
     TrainStepInput,
     _disable_hooks,
 )
+from sae_lens.saes.tree_proximity import (
+    haar_sibling_proximity_loss,
+    tree_proximity_weight,
+)
 
 
 class SparseHookPoint(HookPoint):
@@ -316,6 +320,16 @@ class TopKTrainingSAEConfig(TrainingSAEConfig):
         decoder_init_norm (float | None): Norm to initialize decoder weights to.
             0.1 corresponds to the "heuristic" initialization from Anthropic's April update.
             Use None to disable. Inherited from TrainingSAEConfig.
+        tree_proximity_coefficient (float): Coefficient for the Haar sibling-proximity
+            loss that organizes dictionary atoms into a semantic binary tree over latent
+            indices during training (adapted from HaarSAE,
+            https://arxiv.org/abs/2612.07792). The loss weight is reverse-annealed to
+            exactly zero over tree_proximity_anneal_steps, so the final training objective
+            and the saved inference SAE are unchanged from a plain TopK SAE. Defaults to
+            0.0, which disables the loss entirely.
+        tree_proximity_anneal_steps (int | None): Number of steps over which the
+            sibling-proximity weight decays linearly to exactly zero. Required (and must
+            be positive) when tree_proximity_coefficient is greater than zero.
         d_in (int): Input dimension (dimensionality of the activations being encoded).
             Inherited from SAEConfig.
         d_sae (int): SAE latent dimension (number of features in the SAE).
@@ -336,6 +350,21 @@ class TopKTrainingSAEConfig(TrainingSAEConfig):
     use_sparse_activations: bool = False
     aux_loss_coefficient: float = 1.0
     rescale_acts_by_decoder_norm: bool = True
+    tree_proximity_coefficient: float = 0.0
+    tree_proximity_anneal_steps: int | None = None
+
+    def __post_init__(self):
+        super().__post_init__()
+        if self.tree_proximity_coefficient > 0:
+            if self.tree_proximity_anneal_steps is None:
+                raise ValueError(
+                    "tree_proximity_anneal_steps must be set when "
+                    "tree_proximity_coefficient is greater than zero, so that "
+                    "the sibling-proximity weight reaches exactly zero by the "
+                    "end of training."
+                )
+            if self.tree_proximity_anneal_steps <= 0:
+                raise ValueError("tree_proximity_anneal_steps must be positive.")
 
     @override
     @classmethod
@@ -428,7 +457,47 @@ class TopKTrainingSAE(TrainingSAE[TopKTrainingSAEConfig]):
             hidden_pre=hidden_pre,
             dead_neuron_mask=step_input.dead_neuron_mask,
         )
-        return {"auxiliary_reconstruction_loss": topk_loss}
+        losses = {"auxiliary_reconstruction_loss": topk_loss}
+        if self.cfg.tree_proximity_coefficient > 0:
+            losses["tree_proximity_loss"] = self.calculate_tree_proximity_loss(
+                hidden_pre=hidden_pre,
+                n_training_steps=step_input.n_training_steps,
+            )
+        return losses
+
+    def calculate_tree_proximity_loss(
+        self,
+        hidden_pre: torch.Tensor,
+        n_training_steps: int,
+    ) -> torch.Tensor:
+        """
+        Reverse-annealed Haar sibling-proximity loss over the dictionary tree.
+
+        Adds a training-time proximity term between the post-ReLU activation
+        profiles of sibling atoms in a fixed binary tree over latent indices
+        (adapted from HaarSAE, https://arxiv.org/abs/2612.07792). The term is
+        strong early in training and exactly zero from
+        tree_proximity_anneal_steps onwards, so the encode/decode forward pass
+        and the saved inference SAE are identical to a plain TopK SAE.
+
+        Args:
+            hidden_pre (torch.Tensor): Pre-activation feature values of shape
+                (batch_size, num_features) from the current training step. The
+                ReLU'd profile is formed inside, i.e. the loss acts on the
+                dense pre-top-k activations rather than the sparse code.
+            n_training_steps (int): Current training step, used to anneal the weight.
+        """
+        anneal_steps = self.cfg.tree_proximity_anneal_steps
+        assert anneal_steps is not None  # checked in TopKTrainingSAEConfig.__post_init__
+        weight = tree_proximity_weight(n_training_steps, anneal_steps)
+        if weight == 0.0:
+            # Past the anneal horizon the training objective is plain reconstruction.
+            return torch.zeros((), device=self.device, dtype=self.dtype)
+        return (
+            self.cfg.tree_proximity_coefficient
+            * weight
+            * haar_sibling_proximity_loss(hidden_pre.relu())
+        )
 
     @override
     @torch.no_grad()

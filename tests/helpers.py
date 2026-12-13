@@ -146,6 +146,8 @@ class TrainingSAEConfigDict(TypedDict, total=False):
     jumprelu_tanh_scale: float  # For JumpReLU
     jumprelu_ste_to_input: bool  # For JumpReLU
     rescale_acts_by_decoder_norm: bool  # For TopK
+    tree_proximity_coefficient: float  # For TopK
+    tree_proximity_anneal_steps: int | None  # For TopK
     matryoshka_widths: list[int]  # For MatryoshkaBatchTopK
     residual_threshold: float  # for MatchingPursuitSAE
     max_iterations: int | None  # for MatchingPursuitSAE
