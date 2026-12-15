@@ -317,7 +317,12 @@ observed_landing_zones:
     call_site_specifics: ''
     branch: carrying-feature-ablations-across-sparse-autoencoder-seeds-v3
     timestamp: '2026-11-28T15:30:26Z'
-  last_observed: '2026-11-28T15:30:26Z'
+  - arxiv: 2612.07792v1
+    mode: ''
+    call_site_specifics: ''
+    branch: haarsae-a-concept-is-a-neighbourhood-not-an-atom-v3
+    timestamp: '2026-12-15T01:04:51Z'
+  last_observed: '2026-12-15T01:04:51Z'
 rejected_shapes: []
 coordination_signals: []
-last_updated: '2026-12-13T21:22:13Z'
+last_updated: '2026-12-15T01:04:51Z'
