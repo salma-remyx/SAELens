@@ -1,6 +1,10 @@
 from sae_lens.analysis.hooked_sae_transformer import HookedSAETransformer
+from sae_lens.analysis.spectral_editing import (
+    SpectralEditor,
+    spectral_editing_fwd_hooks,
+)
 
-__all__ = ["HookedSAETransformer"]
+__all__ = ["HookedSAETransformer", "SpectralEditor", "spectral_editing_fwd_hooks"]
 
 try:
     from sae_lens.analysis.compat import has_transformer_bridge
