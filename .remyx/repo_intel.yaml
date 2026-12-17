@@ -239,7 +239,14 @@ observed_landing_zones:
     call_site_specifics: ''
     branch: sparse-autoencoder-features-causally-influence-active-site-t
     timestamp: '2026-12-16T02:30:59Z'
-  last_observed: '2026-12-16T02:30:59Z'
+  - arxiv: 2405.09719v3
+    mode: Mode 2 (adapted port)
+    call_site_specifics: Public library API exported from sae_lens/analysis/__init__.py
+      (SpectralEditor, spectral_editing_fwd_hooks added to __all__); the hooks it
+      builds are consumed by the pre-existing HookedSAETransformer.
+    branch: spectral-editing-of-activations-for-large-language-model-ali
+    timestamp: '2026-12-17T13:01:08Z'
+  last_observed: '2026-12-17T13:01:08Z'
 - path: sae_lens/saes/
   shape_tags:
   - library-shape-public-api
@@ -330,4 +337,4 @@ observed_landing_zones:
   last_observed: '2026-12-15T01:04:51Z'
 rejected_shapes: []
 coordination_signals: []
-last_updated: '2026-12-16T02:30:59Z'
+last_updated: '2026-12-17T13:01:08Z'
