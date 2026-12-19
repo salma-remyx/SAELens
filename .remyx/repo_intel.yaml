@@ -141,7 +141,12 @@ observed_landing_zones:
     call_site_specifics: ''
     branch: carrying-feature-ablations-across-sparse-autoencoder-seeds
     timestamp: '2026-11-26T17:00:26Z'
-  last_observed: '2026-11-26T17:00:26Z'
+  - arxiv: 2612.29416v1
+    mode: ''
+    call_site_specifics: ''
+    branch: executable-annotations-of-sae-features
+    timestamp: '2026-12-19T11:49:33Z'
+  last_observed: '2026-12-19T11:49:33Z'
 - path: sae_lens/training/
   shape_tags:
   - unclassified
@@ -337,4 +342,4 @@ observed_landing_zones:
   last_observed: '2026-12-15T01:04:51Z'
 rejected_shapes: []
 coordination_signals: []
-last_updated: '2026-12-17T13:01:08Z'
+last_updated: '2026-12-19T11:49:33Z'
