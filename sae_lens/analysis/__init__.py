@@ -1,6 +1,16 @@
 from sae_lens.analysis.hooked_sae_transformer import HookedSAETransformer
+from sae_lens.analysis.token_detector import (
+    DetectorScores,
+    MonotoneTokenDetector,
+    TokenLiteral,
+)
 
-__all__ = ["HookedSAETransformer"]
+__all__ = [
+    "DetectorScores",
+    "HookedSAETransformer",
+    "MonotoneTokenDetector",
+    "TokenLiteral",
+]
 
 try:
     from sae_lens.analysis.compat import has_transformer_bridge
