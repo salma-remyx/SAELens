@@ -151,7 +151,14 @@ observed_landing_zones:
     call_site_specifics: ''
     branch: a-two-axis-evaluation-metric-for-trustworthiness-in-sparse-a-v2
     timestamp: '2026-12-25T13:50:53Z'
-  last_observed: '2026-12-25T13:50:53Z'
+  - arxiv: 2612.41246v1
+    mode: Mode 2 (adapted port)
+    call_site_specifics: 'Architecture-registry dispatch plus the standard training
+      loop: TrainingSAE.from_dict / TrainingSAEConfig.from_dict and SAE.load_from_disk
+      resolve ''dual_contrastive'' to the new classes, and the pre-ex'
+    branch: dual-contrastive-sparse-autoencoders-reveal-features-of-musi
+    timestamp: '2026-12-26T13:11:18Z'
+  last_observed: '2026-12-26T13:11:18Z'
 - path: sae_lens/training/
   shape_tags:
   - unclassified
@@ -354,4 +361,4 @@ observed_landing_zones:
   last_observed: '2026-12-15T01:04:51Z'
 rejected_shapes: []
 coordination_signals: []
-last_updated: '2026-12-25T13:50:53Z'
+last_updated: '2026-12-26T13:11:18Z'
