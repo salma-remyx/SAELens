@@ -165,7 +165,12 @@ observed_landing_zones:
       \ the pre-existing trainer.coefficient_schedulers['l0'] slot and wraps the "
     branch: self-sparsifying-representations-in-joint-embedding-predicti
     timestamp: '2026-12-27T13:29:38Z'
-  last_observed: '2026-12-27T13:29:38Z'
+  - arxiv: 2612.39630v1
+    mode: Mode 2 (adapted port)
+    call_site_specifics: (none)
+    branch: finding-the-zeitgeist-in-time-series-foundation-models
+    timestamp: '2026-12-28T15:57:10Z'
+  last_observed: '2026-12-28T15:57:10Z'
 - path: sae_lens/training/
   shape_tags:
   - unclassified
@@ -368,4 +373,4 @@ observed_landing_zones:
   last_observed: '2026-12-15T01:04:51Z'
 rejected_shapes: []
 coordination_signals: []
-last_updated: '2026-12-27T13:29:38Z'
+last_updated: '2026-12-28T15:57:10Z'
